@@ -234,7 +234,7 @@
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
       gap: 14px;
       width: 100%;
-      align-items: start;
+      align-items: stretch;
     }
 
     .card {
@@ -248,6 +248,14 @@
       gap: 12px;
       min-width: 0;
       width: 100%;
+      height: 100%;
+    }
+
+    .card > div:first-child {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
     }
 
     .card-top {
@@ -298,7 +306,7 @@
     .notes {
       font-size: 13px;
       color: var(--muted);
-      margin: 8px 0 0;
+      margin: 8px 0 10px;
       overflow-wrap: anywhere;
     }
 
@@ -306,12 +314,13 @@
       border-top: 1px dashed var(--border);
       border-bottom: 1px dashed var(--border);
       padding: 10px 4px 10px 0;
-      margin-top: 10px;
+      margin-top: auto;
       display: flex;
       flex-direction: column;
       gap: 6px;
       font-size: 13px;
-      max-height: 280px;
+      height: 260px;
+      max-height: 260px;
       overflow-y: auto;
     }
 
@@ -527,6 +536,14 @@
     const DATA_URL = "./mealtelu-v7-v33-2026-11-27-v2 (1).json";
     const ADMIN_PASS = "2626";
     const WA_DEFAULT_MSG = "halo saya mau pesan, mohon konfirmasi jam buka dan ketersediaan menunya ya";
+
+    const HOURS_OVERRIDES = {
+      v30: { openTime: "00:00", closeTime: "23:59" },
+      v31: { openTime: "06:30", closeTime: "22:00" },
+      v32: { openTime: "08:00", closeTime: "17:20" },
+      v29: { openTime: "10:20", closeTime: "21:40" },
+      v28: { openTime: "10:00", closeTime: "21:00" }
+    };
 
     const EMBEDDED_VENDORS = [
       {
@@ -1846,7 +1863,7 @@
         area: "Sukabirus",
         category: "Ayam & Bebek",
         phone: "6285797187296",
-        openTime: "09:00",
+        openTime: "10:00",
         closeTime: "21:00",
         notes: "Free delivery wilayah Sukabirus (luar Sukabirus ongkir mulai 2K). Makan di tempat free refill nasi; paket komplit hari Jumat free es teh manis.",
         menus: [
@@ -1908,8 +1925,8 @@
         area: "Sukapura",
         category: "Camilan & Martabak",
         phone: "6285718659032",
-        openTime: "10:00",
-        closeTime: "22:00",
+        openTime: "10:20",
+        closeTime: "21:40",
         notes: "IG: @apmpisang. Tersedia ukuran Sedang & Besar, additional topping +2K, pembayaran QRIS. WA: +62 857-1865-9032.",
         menus: [
           { name: "Pisang Goreng Gula Aren (Sedang)", price: 10000 },
@@ -1939,8 +1956,8 @@
         area: "Sukapura",
         category: "Mie & Bakso",
         phone: "6282121049706",
-        openTime: "09:00",
-        closeTime: "21:00",
+        openTime: "00:00",
+        closeTime: "23:59",
         notes: "IG: @miebaekekspress, WA: 082121049706. Varian dimsum: Ayam, Beef, Nori, Crab, Udang, Tuna.",
         menus: [
           { name: "Mie Baek Asin", price: 13000 },
@@ -1975,7 +1992,7 @@
         area: "Sukapura",
         category: "Nasi & Geprek",
         phone: "6283116830897",
-        openTime: "08:00",
+        openTime: "06:30",
         closeTime: "22:00",
         notes: "Gratis ongkir, admin QR 500. WA: 0831-1683-0897. Pancong 2 topping 8K.",
         menus: [
@@ -2037,8 +2054,8 @@
         area: "Sukapura",
         category: "Nasi & Geprek",
         phone: "6281214482074",
-        openTime: "09:00",
-        closeTime: "21:00",
+        openTime: "08:00",
+        closeTime: "17:20",
         notes: "Delivery food WA: +62 812-1448-2074.",
         menus: [
           { name: "Ayam Katsu", price: 18000 },
@@ -2124,6 +2141,13 @@
       addVendorForm: document.getElementById("addVendorForm"),
       exportJsonBtn: document.getElementById("exportJsonBtn")
     };
+
+    function applyOverrides(list) {
+      return list.map(v => {
+        const ov = HOURS_OVERRIDES[v.id];
+        return ov ? { ...v, ...ov } : { ...v };
+      });
+    }
 
     function formatRp(val) {
       return "Rp" + Number(val || 0).toLocaleString("id-ID");
@@ -2274,7 +2298,8 @@
         loaded = [];
       }
 
-      allVendors = loaded.length > 0 ? loaded : [...EMBEDDED_VENDORS];
+      const baseList = loaded.length > 0 ? loaded : EMBEDDED_VENDORS;
+      allVendors = applyOverrides(baseList);
       populateFilterOptions();
       render();
     }
