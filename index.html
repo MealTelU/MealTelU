@@ -11,7 +11,6 @@
       --ink: #231b16;
       --muted: #6f6259;
       --accent: #c94a2b;
-      --accent-hover: #ae3c20;
       --accent-soft: #fdebe6;
       --border: #ece0d6;
       --ok-bg: #e7f6ec;
@@ -23,61 +22,31 @@
       --info-ink: #7a4b00;
       --radius: 14px;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html, body {
+- { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
-      -webkit-text-size-adjust: 100%;
     }
-
     .container {
-      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 14px 64px;
+      padding: 20px 16px 72px;
     }
-
-    @media (min-width: 768px) {
-      .container {
-        padding: 24px 20px 72px;
-      }
-    }
-
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 18px;
+      padding: 24px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 14px;
     }
-
-    @media (min-width: 768px) {
-      .hero {
-        padding: 24px;
-      }
-    }
-
-    .hero-main {
-      flex: 1 1 320px;
-      min-width: 0;
-    }
-
     .badge {
       display: inline-block;
       background: var(--accent-soft);
@@ -88,58 +57,37 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-
-    h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.45rem, 4vw, 1.85rem);
-      line-height: 1.2;
-    }
-
-    .subtitle {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .subtitle { margin: 0 0 14px; color: var(--muted); }
+    .stats { display: flex; flex-wrap: wrap; gap: 8px; }
     .stat-pill {
       background: var(--bg);
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 10px;
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
-      white-space: nowrap;
     }
-
     .student-reminder {
       background: var(--info-bg);
       border: 1px solid var(--info-border);
       color: var(--info-ink);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      padding: 12px 16px;
       margin-bottom: 14px;
-      font-size: 13px;
+      font-size: 13.5px;
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      overflow-wrap: anywhere;
     }
-
     .student-reminder strong {
       color: #5c3700;
     }
-
     .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
-      padding: 9px 13px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
@@ -147,46 +95,28 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      max-width: 100%;
     }
-
-    .btn:hover {
-      background: #faf4ef;
-    }
-
     .btn-primary {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
     }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
     .filters {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
+      padding: 14px;
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      grid-template-columns: 2fr 1fr 1fr auto;
       gap: 10px;
-      align-items: center;
       margin-bottom: 14px;
     }
-
-    @media (max-width: 820px) {
-      .filters {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    @media (max-width: 780px) {
+      .filters { grid-template-columns: 1fr; }
     }
-
     input, select, textarea {
       width: 100%;
-      min-width: 0;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -195,48 +125,28 @@
       color: var(--ink);
       font-family: inherit;
     }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
     .check-wrap {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
       white-space: nowrap;
-      padding: 4px;
-      cursor: pointer;
+      padding: 0 4px;
     }
-
-    .check-wrap input {
-      width: 16px;
-      height: 16px;
-      flex: 0 0 auto;
-    }
-
+    .check-wrap input { width: auto; }
     .meta-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       margin-bottom: 14px;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--muted);
     }
-
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 14px;
-      width: 100%;
-      align-items: start;
     }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -246,118 +156,45 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      min-width: 0;
-      width: 100%;
     }
-
     .card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 8px;
     }
-
-    .vendor-title-wrap {
-      min-width: 0;
-      flex: 1 1 auto;
-    }
-
-    .vendor-name {
-      margin: 0;
-      font-size: 17px;
-      line-height: 1.3;
-      overflow-wrap: anywhere;
-    }
-
-    .vendor-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-top: 3px;
-      overflow-wrap: anywhere;
-    }
-
+    .vendor-name { margin: 0; font-size: 18px; }
+    .vendor-meta { font-size: 13px; color: var(--muted); margin-top: 2px; }
     .status-pill {
-      flex: 0 0 auto;
       font-size: 12px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
-
-    .status-open {
-      background: var(--ok-bg);
-      color: var(--ok-ink);
-    }
-
-    .status-closed {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-
-    .notes {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 8px 0 0;
-      overflow-wrap: anywhere;
-    }
-
-    .menu-list-card {
+    .status-open { background: var(--ok-bg); color: var(--ok-ink); }
+    .status-closed { background: var(--warn-bg); color: var(--warn-ink); }
+    .notes { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+    .menu-preview {
       border-top: 1px dashed var(--border);
-      border-bottom: 1px dashed var(--border);
-      padding: 10px 4px 10px 0;
+      padding-top: 10px;
       margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       font-size: 13px;
-      max-height: 280px;
-      overflow-y: auto;
     }
-
     .menu-row {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
-      min-width: 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #f6efe9;
+      gap: 8px;
     }
-
-    .menu-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .menu-name {
-      flex: 1 1 auto;
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-
-    .price {
-      flex: 0 0 auto;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .menu-total-line {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
+    .price { font-weight: 600; white-space: nowrap; }
     .card-actions {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
     }
-
-    .card-actions .btn {
-      flex: 1 1 100%;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -365,66 +202,70 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
       z-index: 60;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--surface);
       border-radius: 16px;
-      max-width: 560px;
+      max-width: 660px;
       width: 100%;
       max-height: 86vh;
       overflow-y: auto;
-      padding: 18px;
+      padding: 20px;
       border: 1px solid var(--border);
-      min-width: 0;
     }
-
     .modal-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
       margin-bottom: 12px;
     }
-
+    .modal-reminder {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      margin: 10px 0;
+    }
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .menu-item-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
     .admin-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-
     @media (max-width: 600px) {
-      .admin-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .admin-grid { grid-template-columns: 1fr; }
     }
-
-    .full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: var(--muted);
-    }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="container">
     <header class="hero">
-      <div class="hero-main">
+      <div>
         <div class="badge">MealTelU • Sekitar Telkom University</div>
         <h1>MealTelU</h1>
-        <p class="subtitle">Cari warung, cek jam buka, lihat seluruh daftar menu &amp; harga langsung, lalu chat WhatsApp pemesanan.</p>
+        <p class="subtitle">Cari warung, cek jam buka, lihat daftar menu &amp; harga, lalu langsung chat WhatsApp pemesanan tanpa ribet.</p>
         <div class="stats">
           <span class="stat-pill" id="statVendors">0 Warung</span>
           <span class="stat-pill" id="statMenus">0 Menu</span>
@@ -439,7 +280,7 @@
     <aside class="student-reminder" role="note" aria-label="Pengingat Mahasiswa">
       <span aria-hidden="true">💬</span>
       <div>
-        <strong>Pengingat Mahasiswa:</strong> Jam buka, harga, dan stok menu bisa berubah sewaktu-waktu, jadi pastikan konfirmasi ketersediaan item dan jam buka langsung ke penjual via WhatsApp sebelum memesan.
+        <strong>Pengingat Mahasiswa:</strong> Pengingat untuk mahasiswa: jam buka, harga, dan stok menu bisa berubah sewaktu-waktu, jadi pastikan konfirmasi ketersediaan item dan jam buka langsung ke penjual via WhatsApp sebelum memesan.
       </div>
     </aside>
 
@@ -465,6 +306,25 @@
     <main class="grid" id="vendorGrid"></main>
   </div>
 
+  <!-- Modal Detail Menu -->
+  <div class="modal-backdrop" id="menuModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="modalVendorName" style="margin:0;font-size:20px;"></h2>
+          <div id="modalVendorMeta" style="font-size:13px;color:var(--muted);"></div>
+        </div>
+        <button class="btn" id="closeMenuModal" type="button">✕</button>
+      </div>
+      <p id="modalVendorNotes" class="notes" style="margin-top:0;"></p>
+      <div class="modal-reminder">
+        <strong>Pengingat Mahasiswa:</strong> Pengingat untuk mahasiswa: jam buka, harga, dan stok menu bisa berubah sewaktu-waktu, jadi pastikan konfirmasi ketersediaan item dan jam buka langsung ke penjual via WhatsApp sebelum memesan.
+      </div>
+      <div class="menu-list" id="modalMenuList"></div>
+      <div class="card-actions" id="modalActions"></div>
+    </div>
+  </div>
+
   <!-- Modal Admin -->
   <div class="modal-backdrop" id="adminModal">
     <div class="modal">
@@ -474,8 +334,8 @@
       </div>
       <div id="adminLoginView">
         <p class="notes" style="margin-top:0;margin-bottom:10px;">Masukkan password admin untuk menambah warung baru atau mengunduh JSON gabungan.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="adminPassInput" type="password" placeholder="Password admin" style="flex:1 1 180px;" />
+        <div style="display:flex;gap:8px;">
+          <input id="adminPassInput" type="password" placeholder="Password admin" />
           <button class="btn btn-primary" id="adminLoginBtn" type="button">Masuk</button>
         </div>
         <p id="adminLoginError" style="color:#b91c1c;font-size:13px;display:none;margin-top:8px;">Password salah.</p>
@@ -514,7 +374,7 @@
             <label>Daftar Menu (format per baris: Nama Menu | Harga)</label>
             <textarea name="menusText" rows="4" placeholder="Nasi Ayam Geprek | 16000&#10;Es Teh Manis | 4000"></textarea>
           </div>
-          <div class="full" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+          <div class="full" style="display:flex;gap:8px;justify-content:flex-end;">
             <button class="btn" id="exportJsonBtn" type="button">Download JSON Gabungan</button>
             <button class="btn btn-primary" type="submit">Simpan Warung</button>
           </div>
@@ -527,737 +387,4 @@
     const DATA_URL = "./mealtelu-v7-v33-2026-11-27-v3.json";
     const ADMIN_PASS = "2626";
     const WA_DEFAULT_MSG = "halo saya mau pesan, mohon konfirmasi jam buka dan ketersediaan menunya ya";
-
-    const EMBEDDED_VENDORS = [
-      {
-        id: "v7",
-        name: "Pancong Balap 2",
-        area: "Panghegar",
-        category: "Camilan & Martabak",
-        phone: "6287739937414",
-        openTime: "10:00",
-        closeTime: "23:59",
-        notes: "Jl. PGA Samp. Masjid Al-Mukhlisin. Kue pancong: 1 rasa 8K, 2 rasa 9K, 3 rasa 10K.",
-        menus: [
-          { name: "Nasi Putih", price: 5000 },
-          { name: "Nasi Telor Jamur", price: 14000 },
-          { name: "Nasi Telor Kornet", price: 13000 },
-          { name: "Nasi Jamur Kornet", price: 14000 },
-          { name: "Nasi Ayam Suir", price: 14000 },
-          { name: "Nasi Suir Telor", price: 18000 },
-          { name: "Nasi Suir Jamur", price: 18000 },
-          { name: "Nasi Suir Kornet", price: 17000 },
-          { name: "Nasi Ayam Penyet", price: 16000 },
-          { name: "Nasi Ayam Geprek", price: 16000 },
-          { name: "Nasi Ayam Crispy", price: 16000 },
-          { name: "Nasi Ayam Bakar", price: 18000 },
-          { name: "Nasi Ayam Tonkatsu", price: 18000 },
-          { name: "Nasi Ayam Lada Hitam", price: 18000 },
-          { name: "Nasi Ayam Asam Manis", price: 18000 },
-          { name: "Nasi Ayam Saos Mentega", price: 18000 },
-          { name: "Nasi Ayam BBQ", price: 18000 },
-          { name: "Nasi Ayam Yakiniku", price: 18000 },
-          { name: "Nasi Ayam Teriyaki", price: 18000 },
-          { name: "Nasi Beef Tonkatsu", price: 28000 },
-          { name: "Nasi Beef Lada Hitam", price: 28000 },
-          { name: "Nasi Beef Teriyaki", price: 28000 },
-          { name: "Nasi Beef BBQ", price: 28000 },
-          { name: "Nasi Udang Asam Manis", price: 23000 },
-          { name: "Nasi Sarden", price: 21000 },
-          { name: "Nasi Ayam Goreng", price: 14000 },
-          { name: "Nasi Ayam Kornet", price: 18000 },
-          { name: "Nasi Ayam Telor", price: 18000 },
-          { name: "Nasi Ayam Jamur", price: 18000 },
-          { name: "Nasgor Biasa", price: 13000 },
-          { name: "Nasgor Kampung", price: 13000 },
-          { name: "Nasgor Mawut", price: 16000 },
-          { name: "Nasgor + Dadar", price: 16000 },
-          { name: "Nasgor + Sosis Baso", price: 16000 },
-          { name: "Nasgor Kornet", price: 16000 },
-          { name: "Nasgor Jamur", price: 16000 },
-          { name: "Nasgor + Ayam", price: 20000 },
-          { name: "Nasgor Special", price: 23000 },
-          { name: "Indomie Polos", price: 7000 },
-          { name: "Indomie Telor", price: 11000 },
-          { name: "Indomie Kornet", price: 11000 },
-          { name: "Indomie Keju", price: 11000 },
-          { name: "Internet", price: 15000 },
-          { name: "Internetju", price: 18000 },
-          { name: "Mie Tek-Tek", price: 12000 },
-          { name: "Mie Tek-Tek Double", price: 21000 },
-          { name: "Mie Nyemek", price: 12000 },
-          { name: "Omelet", price: 12000 },
-          { name: "Kue Pancong Coklat", price: 8000 },
-          { name: "Kue Pancong Keju", price: 8000 },
-          { name: "Kue Pancong Kacang", price: 8000 },
-          { name: "Kue Pancong Oreo", price: 8000 },
-          { name: "Kue Pancong Strawberry", price: 8000 },
-          { name: "Kue Pancong Blueberry", price: 8000 },
-          { name: "Kue Pancong Green Tea", price: 8000 },
-          { name: "Kue Pancong Tiramisu", price: 8000 },
-          { name: "Kue Pancong Taro", price: 8000 },
-          { name: "Kue Pancong Pisang", price: 8000 },
-          { name: "Kue Pancong Choco Crunch", price: 8000 },
-          { name: "Kue Pancong 2 Rasa", price: 9000 },
-          { name: "Kue Pancong 3 Rasa", price: 10000 },
-          { name: "Teh Manis", price: 5000 },
-          { name: "Nutrisari", price: 5000 },
-          { name: "Lemon Tea", price: 5000 },
-          { name: "Pop Ice", price: 5000 },
-          { name: "Josu", price: 6000 },
-          { name: "Cappuccino", price: 6000 },
-          { name: "Good Day Freeze", price: 6000 },
-          { name: "Chocolatos", price: 6000 },
-          { name: "Beng-Beng", price: 6000 },
-          { name: "Dancow", price: 7000 },
-          { name: "Milo", price: 6000 },
-          { name: "Kuku Bima Susu", price: 6000 },
-          { name: "Teh Tarik", price: 6000 },
-          { name: "Mochaccino", price: 6000 },
-          { name: "Indocafe", price: 6000 },
-          { name: "Luwak", price: 6000 },
-          { name: "ABC", price: 4000 },
-          { name: "Kapal Api", price: 4000 }
-        ]
-      },
-      {
-        id: "v8",
-        name: "Kedai by.safood",
-        area: "Sukapura",
-        category: "Mie & Bakso",
-        phone: "62895631883887",
-        openTime: "09:00",
-        closeTime: "21:00",
-        notes: "Buka Senin-Sabtu jam 09.00 - Sold Out. Pembayaran Cash / TF / QRIS. Delivery area Tel-U.",
-        menus: [
-          { name: "Mie Jebew Polos", price: 7000 },
-          { name: "Mie Jebew Pangsit Ayam", price: 10000 },
-          { name: "Mie Jebew Bakso", price: 10000 },
-          { name: "Mie Jebew Tulang", price: 10000 },
-          { name: "Mie Jebew Ceker", price: 10000 },
-          { name: "Mie Jebew Chicken", price: 15000 },
-          { name: "Pangsit Ayam Chili Oil", price: 10000 },
-          { name: "Ceker Mercon", price: 10000 },
-          { name: "Tulang Mercon", price: 10000 },
-          { name: "Kwetiau Polos", price: 5000 },
-          { name: "Kwetiau Pangsit Ayam", price: 6000 },
-          { name: "Kwetiau Bakso", price: 6000 },
-          { name: "Kwetiau Tulang", price: 6000 },
-          { name: "Kwetiau Ceker", price: 6000 },
-          { name: "Kwetiau Chicken", price: 13000 },
-          { name: "Spaghetti Polos", price: 7000 },
-          { name: "Spaghetti Pangsit Ayam", price: 10000 },
-          { name: "Spaghetti Bakso", price: 10000 },
-          { name: "Spaghetti Tulang", price: 10000 },
-          { name: "Spaghetti Ceker", price: 10000 },
-          { name: "Spaghetti Chicken", price: 15000 },
-          { name: "Paket Hemat Ayam Goreng", price: 20000 },
-          { name: "Paket Hemat Ayam Serundeng", price: 22000 },
-          { name: "Paket Hemat Ayam Rica-Rica", price: 20000 },
-          { name: "Paket Hemat Ayam Rendang", price: 23000 },
-          { name: "Paket Hemat Pepes Ayam", price: 23000 },
-          { name: "Paket Hemat Ayam Bakar", price: 20000 },
-          { name: "Paket Komplit Ayam Goreng", price: 24000 },
-          { name: "Paket Komplit Ayam Bakar", price: 24000 },
-          { name: "Paket Komplit Ayam Serundeng", price: 26000 },
-          { name: "Paket Komplit Ayam Rica-Rica", price: 24000 },
-          { name: "Paket Komplit Ayam Rendang", price: 27000 },
-          { name: "Paket Komplit Pepes Ayam", price: 27000 },
-          { name: "Topping Pangsit Ayam", price: 1000 },
-          { name: "Topping Bakso", price: 1000 },
-          { name: "Topping Tulang", price: 1000 },
-          { name: "Topping Ceker", price: 1000 },
-          { name: "Topping Chicken", price: 8000 },
-          { name: "Ala Carte Ayam Goreng", price: 12000 },
-          { name: "Ala Carte Ayam Serundeng", price: 14000 },
-          { name: "Ala Carte Ayam Rica-Rica", price: 12000 },
-          { name: "Ala Carte Ayam Rendang", price: 15000 },
-          { name: "Ala Carte Pepes Ayam", price: 15000 },
-          { name: "Ala Carte Tahu", price: 1500 },
-          { name: "Ala Carte Tempe", price: 1500 },
-          { name: "Ala Carte Kol Goreng", price: 3000 },
-          { name: "Ala Carte Nasi", price: 5000 },
-          { name: "Ala Carte Ekstra Sambal", price: 2000 },
-          { name: "Ala Carte Es Teh Poci Jumbo", price: 5000 },
-          { name: "Ala Carte Ayam Bakar", price: 12000 }
-        ]
-      },
-      {
-        id: "v9",
-        name: "Kantin Boga Rasa (KBR)",
-        area: "Panghegar",
-        category: "Nasi & Geprek",
-        phone: "6282120582634",
-        openTime: "08:00",
-        closeTime: "20:00",
-        notes: "Jl. Panghegar. Pilihan sambal: Sambal Ijo, Sambal Matah, Sambal Cabe Garam, Sambal Merah, Saos Asam Manis, Saos Asam Manis Pedas.",
-        menus: [
-          { name: "Nasi Ayam Bakar", price: 17000 },
-          { name: "Nasi Ayam Cabe Garam", price: 17000 },
-          { name: "Nasi Ayam Crispy", price: 17000 },
-          { name: "Nasi Ayam Fillet Crispy", price: 17000 },
-          { name: "Nasi Ayam Geprek", price: 17000 },
-          { name: "Nasi Ayam Gulai", price: 17000 },
-          { name: "Nasi Ayam Kari", price: 17000 },
-          { name: "Nasi Ayam Katsu", price: 17000 },
-          { name: "Nasi Ayam Kecap", price: 17000 },
-          { name: "Nasi Ayam Kremes", price: 17000 },
-          { name: "Nasi Ayam Selimut", price: 17000 },
-          { name: "Nasi Ayam Suwir Mercon", price: 17000 },
-          { name: "Nasi Cumi Asam Manis", price: 20000 },
-          { name: "Nasi Cumi Crispy", price: 20000 },
-          { name: "Nasi Lele Crispy", price: 17000 },
-          { name: "Nasi Lele Kremes", price: 17000 },
-          { name: "Nasi Udang Asam Manis", price: 20000 },
-          { name: "Nasi Udang Crispy", price: 20000 },
-          { name: "Nasi Goreng Ati Ampela", price: 15000 },
-          { name: "Nasi Goreng Ayam", price: 15000 },
-          { name: "Nasi Goreng Bakso", price: 15000 },
-          { name: "Nasi Goreng Ceplok/Dadar", price: 15000 },
-          { name: "Nasi Goreng Kornet", price: 15000 },
-          { name: "Nasi Goreng Sosis", price: 15000 },
-          { name: "Nasi Goreng Special", price: 17000 },
-          { name: "Nasi Telor Ceplok", price: 13000 },
-          { name: "Nasi Dadar Biasa", price: 13000 },
-          { name: "Nasi Dadar Ayam", price: 15000 },
-          { name: "Nasi Dadar Baso", price: 15000 },
-          { name: "Nasi Dadar Ati Ampela", price: 15000 },
-          { name: "Nasi Dadar Mie", price: 15000 },
-          { name: "Nasi Dadar Kornet", price: 15000 },
-          { name: "Nasi Dadar Sosis", price: 15000 },
-          { name: "Mie Goreng Ati Ampela", price: 15000 },
-          { name: "Mie Goreng Ayam", price: 15000 },
-          { name: "Mie Goreng Baso", price: 15000 },
-          { name: "Mie Goreng Ceplok/Dadar", price: 15000 },
-          { name: "Mie Goreng Kornet", price: 15000 },
-          { name: "Mie Goreng Sosis", price: 15000 },
-          { name: "Mie Goreng Special", price: 17000 },
-          { name: "Kwetiau Ati Ampela", price: 15000 },
-          { name: "Kwetiau Ayam", price: 15000 },
-          { name: "Kwetiau Baso", price: 15000 },
-          { name: "Kwetiau Ceplok/Dadar", price: 15000 },
-          { name: "Kwetiau Kornet", price: 15000 },
-          { name: "Kwetiau Sosis", price: 15000 },
-          { name: "Kwetiau Special", price: 17000 },
-          { name: "Aqua 600 ml", price: 5000 },
-          { name: "Aqua 1500 ml", price: 7000 },
-          { name: "Es Cappuccino", price: 7000 },
-          { name: "Es Josu", price: 7000 },
-          { name: "Es Kuku Bima", price: 7000 },
-          { name: "Es Lemon Tea", price: 8000 },
-          { name: "Es Milo", price: 8000 },
-          { name: "Es Nutrisari", price: 5000 },
-          { name: "Es Teh", price: 5000 },
-          { name: "Es Teh Tarik", price: 7000 }
-        ]
-      },
-      {
-        id: "v10",
-        name: "Kantin Dimas",
-        area: "Sukabirus",
-        category: "Nasi & Geprek",
-        phone: "6281220676104",
-        openTime: "09:00",
-        closeTime: "22:00",
-        notes: "Jl. Sukabirus Gg. Demang No. 118. Ongkir 1K / Porsi (Ongkir jauh 1000 / Porsi).",
-        menus: [
-          { name: "Nasi Putih", price: 5000 },
-          { name: "Paket Ayam Bakar Tahu Tempe", price: 16000 },
-          { name: "Paket Ayam Cobek Tahu Tempe", price: 16000 },
-          { name: "Paket Ayam Goreng Tahu Tempe", price: 16000 },
-          { name: "Paket Pecel Lele Tahu Tempe", price: 15000 },
-          { name: "Paket Lele Cobek Tahu Tempe", price: 15000 },
-          { name: "Paket Ayam Kipas Tahu Tempe", price: 17000 },
-          { name: "Paket Dars Net Tahu Tempe", price: 13000 },
-          { name: "Paket Darmi Tahu Tempe", price: 17000 },
-          { name: "Paket Darsis Tahu Tempe", price: 13000 },
-          { name: "Paket Daryam Tahu Tempe", price: 13000 },
-          { name: "Paket Darhu Tahu Tempe", price: 13000 },
-          { name: "Paket Darcap Tahu Tempe", price: 12000 },
-          { name: "Nasi Goreng Spesial", price: 15000 },
-          { name: "Nasi Goreng Biasa", price: 13000 },
-          { name: "Mie Intel Rebus", price: 10000 },
-          { name: "Mie Intel Goreng", price: 11000 },
-          { name: "Es Teh Manis", price: 4000 },
-          { name: "Teh Manis Panas", price: 3000 },
-          { name: "Milo", price: 6000 },
-          { name: "Josu (Extra Joss Susu)", price: 6000 },
-          { name: "Extra Joss", price: 4000 },
-          { name: "Kuku Bima", price: 4000 },
-          { name: "Kuku Bima Susu", price: 6000 },
-          { name: "Nurdin (Nutrisari Dingin)", price: 4000 },
-          { name: "Es Cappuccino", price: 6000 },
-          { name: "Es Susu Putih/Coklat", price: 6000 },
-          { name: "Kopi Hitam", price: 4000 },
-          { name: "Air Mineral", price: 4000 },
-          { name: "Teh Tarik", price: 6000 }
-        ]
-      },
-      {
-        id: "v11",
-        name: "Warung Kameumeut",
-        area: "Sukabirus",
-        category: "Ayam & Bebek",
-        phone: "6289625341812",
-        openTime: "09:00",
-        closeTime: "14:00",
-        notes: "Free order area Sukbir, luar ongkir 2K. Makan di tempat free refill nasi.",
-        menus: [
-          { name: "Nasi Ayam Ketumbar", price: 17000 },
-          { name: "Nasi Ayam Geprek", price: 17000 },
-          { name: "Paket Komplit Ketumbar", price: 20000 },
-          { name: "Paket Komplit Geprek", price: 20000 },
-          { name: "Ayam Ketumbar/Geprek", price: 12000 },
-          { name: "Indomie + Ayam", price: 17000 },
-          { name: "Tahu/Tempe", price: 1500 },
-          { name: "Usus Ketumbar", price: 2000 },
-          { name: "Nasi Putih", price: 5000 },
-          { name: "Kangkung", price: 7000 },
-          { name: "Pepes Tahu", price: 4000 },
-          { name: "Ayam Serundeng", price: 12000 },
-          { name: "Ayam Ungkeb", price: 12000 },
-          { name: "Ayam Bakar", price: 13000 },
-          { name: "Pepes Ayam", price: 13000 },
-          { name: "Ati Ampela", price: 5000 },
-          { name: "Kepala Ayam", price: 3000 },
-          { name: "Usus/Kulit", price: 2000 }
-        ]
-      },
-      {
-        id: "v12",
-        name: "Ayam Kremes Mas Jono",
-        area: "Sukabirus",
-        category: "Ayam & Bebek",
-        phone: "6282218388989",
-        openTime: "08:00",
-        closeTime: "22:00",
-        notes: "Jl. Sukabirus C45 Telkom University Bandung.",
-        menus: [
-          { name: "Ayam Kremes", price: 13000 },
-          { name: "Nasi Ayam Kremes", price: 17000 },
-          { name: "Paket Ayam Kremes", price: 20000 },
-          { name: "Paket Komplit Ayam Kremes", price: 21000 },
-          { name: "Ayam Gledek", price: 13000 },
-          { name: "Nasi Ayam Gledek", price: 17000 },
-          { name: "Paket Ayam Gledek", price: 20000 },
-          { name: "Paket Komplit Ayam Gledek", price: 21000 },
-          { name: "Ayam Bakar Madu", price: 14000 },
-          { name: "Nasi Ayam Madu", price: 18000 },
-          { name: "Paket Ayam Madu", price: 21000 },
-          { name: "Paket Komplit Ayam Madu", price: 22000 },
-          { name: "Lele Kremes", price: 11000 },
-          { name: "Nasi Lele Kremes", price: 16000 },
-          { name: "Paket Lele Kremes", price: 19000 },
-          { name: "Paket Komplit Lele Kremes", price: 20000 },
-          { name: "Nasi Goreng Mlarat", price: 13000 },
-          { name: "Nasi Goreng Biasa", price: 16000 },
-          { name: "Nasi Goreng Spesial", price: 19000 },
-          { name: "Mie Goreng/Kuah", price: 16000 },
-          { name: "Bihun Goreng/Kuah", price: 16000 },
-          { name: "Kwetiau Goreng/Kuah", price: 16000 },
-          { name: "Capcay", price: 16000 },
-          { name: "Nasi Putih", price: 5000 },
-          { name: "Tahu", price: 2000 },
-          { name: "Tempe", price: 1000 },
-          { name: "Kremesan", price: 2000 },
-          { name: "Telur Dadar", price: 5000 },
-          { name: "Sambal", price: 2000 },
-          { name: "Teh Panas/Dingin", price: 3000 },
-          { name: "Jeruk Panas/Dingin", price: 6000 },
-          { name: "Kopi Hitam", price: 4000 },
-          { name: "Cappuccino", price: 5000 },
-          { name: "Nutrisari", price: 4000 },
-          { name: "Milo", price: 5000 },
-          { name: "Air Mineral", price: 4000 }
-        ]
-      },
-      {
-        id: "v13",
-        name: "Kedai Dua Putra",
-        area: "Sukapura",
-        category: "Nasi & Geprek",
-        phone: "6285117612418",
-        openTime: "08:00",
-        closeTime: "22:00",
-        notes: "Gratis ongkir, admin QR 500. Pancong 2 topping 8k.",
-        menus: [
-          { name: "Nasi Ayam Geprek Sambal Merah", price: 16000 },
-          { name: "Nasi Ayam Geprek Sambal Ijo", price: 16000 },
-          { name: "Nasi Ayam Penyet", price: 16000 },
-          { name: "Nasi Ayam Bakar", price: 16000 },
-          { name: "Nasi Pecel Ayam", price: 16000 },
-          { name: "Nasi Ayam Kremes", price: 16000 },
-          { name: "Nasi Ayam Cincang + Jamur Goreng", price: 17000 },
-          { name: "Nasi Ayam Goreng", price: 13000 },
-          { name: "Nasi Telor + Jamur Goreng", price: 13000 },
-          { name: "Nasi Telor + Kornet", price: 13000 },
-          { name: "Nasi Telor + Nugget", price: 11000 },
-          { name: "Nasi Telor + Sosis", price: 11000 },
-          { name: "Nasi Chicken Geprek Sambal Merah", price: 16000 },
-          { name: "Nasi Chicken Geprek Sambal Ijo", price: 16000 },
-          { name: "Nasi Chicken Sambal Penyet", price: 16000 },
-          { name: "Onion Ring Saus Keju", price: 15000 },
-          { name: "Onion Ring Saus BBQ", price: 15000 },
-          { name: "Onion Ring Saus Pedas", price: 15000 },
-          { name: "Nasi Goreng Spesial", price: 15000 },
-          { name: "Nasi Goreng Maut", price: 15000 },
-          { name: "Nasi Goreng Risma", price: 15000 },
-          { name: "Nasi Goreng Ayam Goreng", price: 15000 },
-          { name: "Nasi Goreng Kampung Ayam Geprek", price: 19000 },
-          { name: "Nasi Ayam Kocak", price: 17000 },
-          { name: "Nasi Ayam Krispi Saus BBQ", price: 17000 },
-          { name: "Nasi Ayam Krispi Saus Keju", price: 18000 },
-          { name: "KPC. Milo", price: 8000 },
-          { name: "KPC. Keju", price: 7000 },
-          { name: "KPC. Tiramisu", price: 7000 },
-          { name: "KPC. Green Tea", price: 7000 },
-          { name: "KPC. Coklat", price: 7000 },
-          { name: "KPC. Oreo", price: 7000 },
-          { name: "KPC. Kacang", price: 7000 },
-          { name: "KPC. Taro", price: 7000 },
-          { name: "KPC. 2 Topping", price: 8000 },
-          { name: "Es Teh Manis", price: 4000 },
-          { name: "Es Nutrisari", price: 4000 },
-          { name: "Es Kopi Luwak", price: 6000 },
-          { name: "Es Good Day Cappuccino", price: 7000 },
-          { name: "Es Milo Susu", price: 8000 },
-          { name: "Es Creamy Latte", price: 6000 },
-          { name: "Es Teh Tarik", price: 7000 },
-          { name: "Es ABC Klepon", price: 7000 },
-          { name: "Es Good Day Freeze", price: 7000 },
-          { name: "Mie Tek-Tek", price: 12000 },
-          { name: "Mie Nyemek", price: 12000 },
-          { name: "Omelet", price: 11000 },
-          { name: "Mie Goreng Telor", price: 11000 },
-          { name: "Mie Goreng Kornet", price: 12000 },
-          { name: "Mie Rebus Telor", price: 11000 }
-        ]
-      },
-      {
-        id: "v14",
-        name: "Kantin Lestari",
-        area: "Sukapura",
-        category: "Nasi & Geprek",
-        phone: "6283851333828",
-        openTime: "08:30",
-        closeTime: "22:00",
-        notes: "Masakan dadakan, menerima pesanan nasi box & catering.",
-        menus: [
-          { name: "Nasi Ayam Bakar Karamel", price: 17000 },
-          { name: "Nasi Ayam Geprek", price: 17000 },
-          { name: "Nasi Ayam Penyet", price: 17000 },
-          { name: "Nasi Ayam Goreng", price: 17000 },
-          { name: "Nasi Ayam Tepung", price: 17000 },
-          { name: "Nasi Ayam Kecap", price: 17000 },
-          { name: "Nasi Ayam Rica-Rica", price: 17000 },
-          { name: "Nasi Ayam Tongseng", price: 17000 },
-          { name: "Nasi Ayam Katsu", price: 17000 },
-          { name: "Nasi Ayam Sambal Ijo", price: 17000 },
-          { name: "Nasi Ayam Balado", price: 17000 },
-          { name: "Nasi Ayam Suwir", price: 17000 },
-          { name: "Nasi Ayam Teriyaki", price: 17000 },
-          { name: "Nasi Ayam Serundeng", price: 17000 },
-          { name: "Nasi Sosis Bakar Karamel", price: 13000 },
-          { name: "Nasi Telor Dadar / Ceplok", price: 11000 },
-          { name: "Nasi Telor Dadar Ayam", price: 13000 },
-          { name: "Nasi Telor Dadar Bakso", price: 13000 },
-          { name: "Nasi Telor Dadar Sosis", price: 13000 },
-          { name: "Nasi Telor Dadar Kulit", price: 13000 },
-          { name: "Nasi Telor Dadar Ati", price: 13000 },
-          { name: "Nasi Telor Dadar Kornet", price: 13000 },
-          { name: "Nasi Telor Dadar Keju", price: 13000 },
-          { name: "Nasi Telor Dadar Tahu/Tempe", price: 13000 },
-          { name: "Nasi Telor Dadar Spesial", price: 15000 },
-          { name: "Nasi Telor Dadar Spesial Komplit", price: 16000 },
-          { name: "Nasi Fuyunghai Karamel", price: 15000 },
-          { name: "Nasi Fuyunghai Spesial", price: 16000 },
-          { name: "Nasi Fuyunghai Spesial Komplit", price: 17000 },
-          { name: "Nasi Omelet / Dadar", price: 15000 },
-          { name: "Nasi Omelet Double Telor", price: 18000 },
-          { name: "Nasi Omelet Spesial", price: 17000 },
-          { name: "Nasi Omelet Spesial Komplit", price: 18000 },
-          { name: "Sayur Sop Biasa", price: 7000 },
-          { name: "Sayur Sop Special", price: 10000 },
-          { name: "Capcay Biasa", price: 8000 },
-          { name: "Capcay Spesial", price: 11000 },
-          { name: "Cah Kangkung", price: 6000 },
-          { name: "Tahu/Tempe", price: 1500 },
-          { name: "Dadar Omlet", price: 11000 },
-          { name: "Fuyunghai", price: 10000 },
-          { name: "Nasi Goreng Putih", price: 13000 },
-          { name: "Nasi Goreng Vegetable", price: 14000 },
-          { name: "Nasi Goreng Balado", price: 14000 },
-          { name: "Nasi Goreng Maut / Mie", price: 16000 },
-          { name: "Nasi Goreng Suwir Ayam", price: 15000 },
-          { name: "Nasi Goreng Bakso / Sosis / Ati", price: 15000 },
-          { name: "Nasi Goreng Keju / Kornet", price: 15000 },
-          { name: "Nasi Goreng Spesial", price: 17000 },
-          { name: "Nasi Goreng Spesial Komplit", price: 18000 },
-          { name: "Nasgor Maut / Mie Spesial", price: 18000 },
-          { name: "Nasgor Maut / Mie Spesial Komplit", price: 19000 },
-          { name: "Nasgor Ayam Bakar Karamel", price: 24000 },
-          { name: "Nasgor Ayam Geprek / Goreng", price: 24000 },
-          { name: "Nasgor Ayam Penyet / Tepung", price: 24000 },
-          { name: "Nasgor Ayam Tongseng", price: 25000 },
-          { name: "Nasgor Ayam Rica-Rica", price: 25000 },
-          { name: "Nasgor Ayam Sambal Ijo", price: 25000 },
-          { name: "Nasgor Ayam Balado", price: 25000 },
-          { name: "Nasgor Ayam Fuyunghai", price: 21000 },
-          { name: "Nasgor Ayam Katsu", price: 24000 },
-          { name: "Nasgor Ayam Serundeng", price: 25000 }
-        ]
-      }
-    ];
-
-    let allVendors = [];
-
-    const el = {
-      statVendors: document.getElementById("statVendors"),
-      statMenus: document.getElementById("statMenus"),
-      statOpen: document.getElementById("statOpen"),
-      searchInput: document.getElementById("searchInput"),
-      areaSelect: document.getElementById("areaSelect"),
-      categorySelect: document.getElementById("categorySelect"),
-      openNowCheck: document.getElementById("openNowCheck"),
-      resultCount: document.getElementById("resultCount"),
-      resetBtn: document.getElementById("resetBtn"),
-      vendorGrid: document.getElementById("vendorGrid"),
-      btnOpenAdmin: document.getElementById("btnOpenAdmin"),
-      adminModal: document.getElementById("adminModal"),
-      closeAdminModal: document.getElementById("closeAdminModal"),
-      adminLoginView: document.getElementById("adminLoginView"),
-      adminPanelView: document.getElementById("adminPanelView"),
-      adminPassInput: document.getElementById("adminPassInput"),
-      adminLoginBtn: document.getElementById("adminLoginBtn"),
-      adminLoginError: document.getElementById("adminLoginError"),
-      addVendorForm: document.getElementById("addVendorForm"),
-      exportJsonBtn: document.getElementById("exportJsonBtn")
-    };
-
-    function formatRp(val) {
-      return "Rp" + Number(val || 0).toLocaleString("id-ID");
-    }
-
-    function toMinutes(hhmm) {
-      if (!hhmm || !/^\d{1,2}:\d{2}$/.test(hhmm.trim())) return null;
-      const [h, m] = hhmm.trim().split(":").map(Number);
-      return h * 60 + m;
-    }
-
-    function isVendorOpenNow(v) {
-      if (typeof v.isOpen === "boolean") return v.isOpen;
-      const openM = toMinutes(v.openTime);
-      const closeM = toMinutes(v.closeTime);
-      if (openM === null || closeM === null) return true;
-      const now = new Date();
-      const curM = now.getHours() * 60 + now.getMinutes();
-      if (closeM < openM) return curM >= openM || curM <= closeM;
-      return curM >= openM && curM <= closeM;
-    }
-
-    function makeWaUrl(phone, vendorName) {
-      const cleanPhone = String(phone || "").replace(/\D/g, "");
-      const text = encodeURIComponent(`${WA_DEFAULT_MSG} (${vendorName})`);
-      return cleanPhone ? `https://wa.me/${cleanPhone}?text=${text}` : "";
-    }
-
-    function populateFilterOptions() {
-      const prevArea = el.areaSelect.value;
-      const prevCat = el.categorySelect.value;
-
-      const areas = [...new Set(allVendors.map(v => v.area).filter(Boolean))].sort();
-      const cats = [...new Set(allVendors.map(v => v.category).filter(Boolean))].sort();
-
-      el.areaSelect.innerHTML = `<option value="">Semua Area</option>` +
-        areas.map(a => `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join("");
-      el.categorySelect.innerHTML = `<option value="">Semua Kategori</option>` +
-        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-
-      if (areas.includes(prevArea)) el.areaSelect.value = prevArea;
-      if (cats.includes(prevCat)) el.categorySelect.value = prevCat;
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function updateStats(filteredVendors) {
-      const totalMenus = allVendors.reduce((acc, v) => acc + (Array.isArray(v.menus) ? v.menus.length : 0), 0);
-      const openCount = allVendors.filter(isVendorOpenNow).length;
-
-      el.statVendors.textContent = `${allVendors.length} Warung`;
-      el.statMenus.textContent = `${totalMenus} Menu`;
-      el.statOpen.textContent = `${openCount} Buka Sekarang`;
-      el.resultCount.textContent = `Menampilkan ${filteredVendors.length} dari ${allVendors.length} warung`;
-    }
-
-    function render() {
-      const q = el.searchInput.value.trim().toLowerCase();
-      const area = el.areaSelect.value;
-      const cat = el.categorySelect.value;
-      const onlyOpen = el.openNowCheck.checked;
-
-      const filtered = allVendors.filter(v => {
-        const open = isVendorOpenNow(v);
-        if (onlyOpen && !open) return false;
-        if (area && v.area !== area) return false;
-        if (cat && v.category !== cat) return false;
-        if (!q) return true;
-
-        const inMenu = Array.isArray(v.menus) && v.menus.some(m => String(m.name || "").toLowerCase().includes(q));
-        return (
-          String(v.name || "").toLowerCase().includes(q) ||
-          String(v.area || "").toLowerCase().includes(q) ||
-          String(v.category || "").toLowerCase().includes(q) ||
-          String(v.notes || "").toLowerCase().includes(q) ||
-          inMenu
-        );
-      });
-
-      updateStats(filtered);
-      el.vendorGrid.innerHTML = "";
-
-      if (!filtered.length) {
-        el.vendorGrid.innerHTML = `<p style="color:var(--muted);">Tidak ada warung yang sesuai filter.</p>`;
-        return;
-      }
-
-      filtered.forEach(v => {
-        const open = isVendorOpenNow(v);
-        const menus = Array.isArray(v.menus) ? v.menus : [];
-        const waUrl = makeWaUrl(v.phone, v.name);
-
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <div class="vendor-title-wrap">
-                <h2 class="vendor-name">${escapeHtml(v.name)}</h2>
-                <div class="vendor-meta">${escapeHtml([v.area, v.category, `${v.openTime || "-"}–${v.closeTime || "-"}`].filter(Boolean).join(" • "))}</div>
-              </div>
-              <span class="status-pill ${open ? "status-open" : "status-closed"}">${open ? "Buka" : "Tutup"}</span>
-            </div>
-            ${v.notes ? `<p class="notes">${escapeHtml(v.notes)}</p>` : ""}
-            <div class="menu-list-card">
-              ${menus.length
-                ? menus.map(m => `
-                    <div class="menu-row">
-                      <span class="menu-name">${escapeHtml(m.name)}</span>
-                      <span class="price">${formatRp(m.price)}</span>
-                    </div>
-                  `).join("")
-                : `<span class="notes">Belum ada daftar menu.</span>`
-              }
-            </div>
-            <div class="menu-total-line">Total ${menus.length} menu</div>
-          </div>
-          <div class="card-actions">
-            ${waUrl
-              ? `<a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener noreferrer">Konfirmasi & Pesan WA</a>`
-              : `<button class="btn" type="button" disabled>No. WA Kosong</button>`
-            }
-          </div>
-        `;
-
-        el.vendorGrid.appendChild(card);
-      });
-    }
-
-    async function loadData() {
-      try {
-        const res = await fetch(DATA_URL, { cache: "no-store" });
-        if (!res.ok) throw new Error("Fetch gagal");
-        const data = await res.json();
-        allVendors = Array.isArray(data) ? data : (data.vendors || EMBEDDED_VENDORS);
-      } catch {
-        allVendors = [...EMBEDDED_VENDORS];
-      }
-      populateFilterOptions();
-      render();
-    }
-
-    el.searchInput.addEventListener("input", render);
-    el.areaSelect.addEventListener("change", render);
-    el.categorySelect.addEventListener("change", render);
-    el.openNowCheck.addEventListener("change", render);
-
-    el.resetBtn.addEventListener("click", () => {
-      el.searchInput.value = "";
-      el.areaSelect.value = "";
-      el.categorySelect.value = "";
-      el.openNowCheck.checked = false;
-      render();
-    });
-
-    el.btnOpenAdmin.addEventListener("click", () => {
-      el.adminLoginError.style.display = "none";
-      el.adminPassInput.value = "";
-      el.adminModal.classList.add("open");
-    });
-
-    el.closeAdminModal.addEventListener("click", () => el.adminModal.classList.remove("open"));
-    el.adminModal.addEventListener("click", e => {
-      if (e.target === el.adminModal) el.adminModal.classList.remove("open");
-    });
-
-    el.adminLoginBtn.addEventListener("click", () => {
-      if (el.adminPassInput.value === ADMIN_PASS) {
-        el.adminLoginView.style.display = "none";
-        el.adminPanelView.style.display = "block";
-      } else {
-        el.adminLoginError.style.display = "block";
-      }
-    });
-
-    el.addVendorForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const fd = new FormData(el.addVendorForm);
-      const menus = String(fd.get("menusText") || "")
-        .split("\n")
-        .map(line => line.trim())
-        .filter(Boolean)
-        .map(line => {
-          const [name, rawPrice] = line.split("|");
-          const price = Number(String(rawPrice || "0").replace(/\D/g, "")) || 0;
-          return { name: (name || "").trim(), price };
-        })
-        .filter(m => m.name);
-
-      const newVendor = {
-        id: "v" + Date.now(),
-        name: String(fd.get("name") || "").trim(),
-        area: String(fd.get("area") || "").trim(),
-        category: String(fd.get("category") || "").trim(),
-        phone: String(fd.get("phone") || "").replace(/\D/g, ""),
-        openTime: String(fd.get("openTime") || "09:00").trim(),
-        closeTime: String(fd.get("closeTime") || "21:00").trim(),
-        notes: String(fd.get("notes") || "").trim(),
-        menus
-      };
-
-      allVendors.unshift(newVendor);
-      populateFilterOptions();
-      render();
-      el.addVendorForm.reset();
-      el.adminModal.classList.remove("open");
-    });
-
-    el.exportJsonBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(allVendors, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "mealtelu-gabungan.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    loadData();
-  </script>
-</body>
-</html>
+    const EMBEDDED_VENDORS = [{"id": "v7", "name": "Pancong Balap 2", "area": "Panghegar", "category": "Camilan & Martabak", "phone": "6287739937414", "openTime": "10:00", "closeTime": "23:59", "notes": "Jl. PGA Samp. Masjid Al-Mukhlisin. Kue pancong: 1 rasa 8K, 2 rasa 9K, 3 rasa 10K.", "menus": [{"name": "Nasi Putih", "price": 5000}, {"name": "Nasi Telor Jamur", "price": 14000}, {"name": "Nasi Telor Kornet", "price": 13000}, {"name": "Nasi Jamur Kornet", "price": 14000}, {"name": "Nasi Ayam Suir", "price": 14000}, {"name": "Nasi Suir Telor", "price": 18000}, {"name": "Nasi Suir Jamur", "price": 18000}, {"name": "Nasi Suir Kornet", "price": 17000}, {"name": "Nasi Ayam Penyet", "price": 16000}, {"name": "Nasi Ayam Geprek", "price": 16000}, {"name": "Nasi Ayam Crispy", "price": 16000}, {"name": "Nasi Ayam Bakar", "price": 18000}, {"name": "Nasi Ayam Tonkatsu", "price": 18000}, {"name": "Nasi Ayam Lada Hitam", "price": 18000}, {"name": "Nasi Ayam Asam Manis", "price": 18000}, {"name": "Nasi Ayam Saos Mentega", "price": 18000}, {"name": "Nasi Ayam BBQ", "price": 18000}, {"name": "Nasi Ayam Yakiniku", "price": 18000}, {"name": "Nasi Ayam Teriyaki", "price": 18000}, {"name": "Nasi Beef Tonkatsu", "price": 28000}, {"name": "Nasi Beef Lada Hitam", "price": 28000}, {"name": "Nasi Beef Teriyaki", "price": 28000}, {"name": "Nasi Beef BBQ", "price": 28000}, {"name": "Nasi Udang Asam Manis", "price": 23000}, {"name": "Nasi Sarden", "price": 21000}, {"name": "Nasi Ayam Goreng", "price": 14000}, {"name": "Nasi Ayam Kornet", "price": 18000}, {"name": "Nasi Ayam Telor", "price": 18000}, {"name": "Nasi Ayam Jamur", "price": 18000}, {"name": "Nasgor Biasa", "price": 13000}, {"name": "Nasgor Kampung", "price": 13000}, {"name": "Nasgor Mawut", "price": 16000}, {"name": "Nasgor + Dadar", "price": 16000}, {"name": "Nasgor + Sosis Baso", "price": 16000}, {"name": "Nasgor Kornet", "price": 16000}, {"name": "Nasgor Jamur", "price": 16000}, {"name": "Nasgor + Ayam", "price": 20000}, {"name": "Nasgor Special", "price": 23000}, {"name": "Indomie Polos", "price": 7000}, {"name": "Indomie Telor", "price": 11000}, {"name": "Indomie Kornet", "price": 11000}, {"name": "Indomie Keju", "price": 11000}, {"name": "Internet", "price": 15000}, {"name": "Internetju", "price": 18000}, {"name": "Mie Tek-Tek", "price": 12000}, {"name": "Mie Tek-Tek Double", "price": 21000}, {"name": "Mie Nyemek", "price": 12000}, {"name": "Omelet", "price": 12000}, {"name": "Kue Pancong Coklat", "price": 8000}, {"name": "Kue Pancong Keju", "price": 8000}, {"name": "Kue Pancong Kacang", "price": 8000}, {"name": "Kue Pancong Oreo", "price": 8000}, {"name": "Kue Pancong Strawberry", "price": 8000}, {"name": "Kue Pancong Blueberry", "price": 8000}, {"name": "Kue Pancong Green Tea", "price": 8000}, {"name": "Kue Pancong Tiramisu", "price": 8000}, {"name": "Kue Pancong Taro", "price": 8000}, {"name": "Kue Pancong Pisang", "price": 8000}, {"name": "Kue Pancong Choco Crunch", "price": 8000}, {"name": "Kue Pancong 2 Rasa", "price": 9000}, {"name": "Kue Pancong 3 Rasa", "price": 10000}, {"name": "Teh Manis", "price": 5000}, {"name": "Nutrisari", "price": 5000}, {"name": "Lemon Tea", "price": 5000}, {"name": "Pop Ice", "price": 5000}, {"name": "Josu", "price": 6000}, {"name": "Cappuccino", "price": 6000}, {"name": "Good Day Freeze", "price": 6000}, {"name": "Chocolatos", "price": 6000}, {"name": "Beng-Beng", "price": 6000}, {"name": "Dancow", "price": 7000}, {"name": "Milo", "price": 6000}, {"name": "Kuku Bima Susu", "price": 6000}, {"name": "Teh Tarik", "price": 6000}, {"name": "Mochaccino", "price": 6000}, {"name": "Indocafe", "price": 6000}, {"name": "Luwak", "price": 6000}, {"name": "ABC", "price": 4000}, {"name": "Kapal Api", "price": 4000}]}, {"id": "v8", "name": "Kedai by.safood", "area": "Sukapura", "category": "Mie & Bakso", "phone": "62895631883887", "openTime": "09:00", "closeTime": "21:00", "notes": "Buka Senin-Sabtu jam 09.00 - Sold Out. Pembayaran Cash / TF / QRIS. Delivery area Tel-U.", "menus": [{"name": "Mie Jebew Polos", "price": 7000}, {"name": "Mie Jebew Pangsit Ayam", "price": 10000}, {"name": "Mie Jebew Bakso", "price": 10000}, {"name": "Mie Jebew Tulang", "price": 10000}, {"name": "Mie Jebew Ceker", "price": 10000}, {"name": "Mie Jebew Chicken", "price": 15000}, {"name": "Pangsit Ayam Chili Oil", "price": 10000}, {"name": "Ceker Mercon", "price": 10000}, {"name": "Tulang Mercon", "price": 10000}, {"name": "Kwetiau Polos", "price": 5000}, {"name": "Kwetiau Pangsit Ayam", "price": 6000}, {"name": "Kwetiau Bakso", "price": 6000}, {"name": "Kwetiau Tulang", "price": 6000}, {"name": "Kwetiau Ceker", "price": 6000}, {"name": "Kwetiau Chicken", "price": 13000}, {"name": "Spaghetti Polos", "price": 7000}, {"name": "Spaghetti Pangsit Ayam", "price": 10000}, {"name": "Spaghetti Bakso", "price": 10000}, {"name": "Spaghetti Tulang", "price": 10000}, {"name": "Spaghetti Ceker", "price": 10000}, {"name": "Spaghetti Chicken", "price": 15000}, {"name": "Paket Hemat Ayam Goreng", "price": 20000}, {"name": "Paket Hemat Ayam Serundeng", "price": 22000}, {"name": "Paket Hemat Ayam Rica-Rica", "price": 20000}, {"name": "Paket Hemat Ayam Rendang", "price": 23000}, {"name": "Paket Hemat Pepes Ayam", "price": 23000}, {"name": "Paket Hemat Ayam Bakar", "price": 20000}, {"name": "Paket Komplit Ayam Goreng", "price": 24000}, {"name": "Paket Komplit Ayam Bakar", "price": 24000}, {"name": "Paket Komplit Ayam Serundeng", "price": 26000}, {"name": "Paket Komplit Ayam Rica-Rica", "price": 24000}, {"name": "Paket Komplit Ayam Rendang", "price": 27000}, {"name": "Paket Komplit Pepes Ayam", "price": 27000}, {"name": "Topping Pangsit Ayam", "price": 1000}, {"name": "Topping Bakso", "price": 1000}, {"name": "Topping Tulang", "price": 1000}, {"name": "Topping Ceker", "price": 1000}, {"name": "Topping Chicken", "price": 8000}, {"name": "Ala Carte Ayam Goreng", "price": 12000}, {"name": "Ala Carte Ayam Serundeng", "price": 14000}, {"name": "Ala Carte Ayam Rica-Rica", "price": 12000}, {"name": "Ala Carte Ayam Rendang", "price": 15000}, {"name": "Ala Carte Pepes Ayam", "price": 15000}, {"name": "Ala Carte Tahu", "price": 1500}, {"name": "Ala Carte Tempe", "price": 1500}, {"name": "Ala Carte Kol Goreng", "price": 3000}, {"name": "Ala Carte Nasi", "price": 5000}, {"name": "Ala Carte Ekstra Sambal", "price": 2000}, {"name": "Ala Carte Es Teh Poci Jumbo", "price": 5000}, {"name": "Ala Carte Ayam Bakar", "price": 12000}]}, {"id": "v9", "name": "Kantin Boga Rasa (KBR)", "area": "Panghegar", "category": "Nasi & Geprek", "phone": "6282120582634", "openTime": "08:00", "closeTime": "20:00", "notes": "Jl. Panghegar. Pilihan sambal: Sambal Ijo, Sambal Matah, Sambal Cabe Garam, Sambal Merah, Saos Asam Manis, Saos Asam Manis Pedas.", "menus": [{"name": "Nasi Ayam Bakar", "price": 17000}, {"name": "Nasi Ayam Cabe Garam", "price": 17000}, {"name": "Nasi Ayam Crispy", "price": 17000}, {"name": "Nasi Ayam Fillet Crispy", "price": 17000}, {"name": "Nasi Ayam Geprek", "price": 17000}, {"name": "Nasi Ayam Gulai", "price": 17000}, {"name": "Nasi Ayam Kari", "price": 17000}, {"name": "Nasi Ayam Katsu", "price": 17000}, {"name": "Nasi Ayam Kecap", "price": 17000}, {"name": "Nasi Ayam Kremes", "price": 17000}, {"name": "Nasi Ayam Selimut", "price": 17000}, {"name": "Nasi Ayam Suwir Mercon", "price": 17000}, {"name": "Nasi Cumi Asam Manis", "price": 20000}, {"name": "Nasi Cumi Crispy", "price": 20000}, {"name": "Nasi Lele Crispy", "price": 17000}, {"name": "Nasi Lele Kremes", "price": 17000}, {"name": "Nasi Udang Asam Manis", "price": 20000}, {"name": "Nasi Udang Crispy", "price": 20000}, {"name": "Nasi Goreng Ati Ampela", "price": 15000}, {"name": "Nasi Goreng Ayam", "price": 15000}, {"name": "Nasi Goreng Bakso", "price": 15000}, {"name": "Nasi Goreng Ceplok/Dadar", "price": 15000}, {"name": "Nasi Goreng Kornet", "price": 15000}, {"name": "Nasi Goreng Sosis", "price": 15000}, {"name": "Nasi Goreng Special", "price": 17000}, {"name": "Nasi Telor Ceplok", "price": 13000}, {"name": "Nasi Dadar Biasa", "price": 13000}, {"name": "Nasi Dadar Ayam", "price": 15000}, {"name": "Nasi Dadar Baso", "price": 15000}, {"name": "Nasi Dadar Ati Ampela", "price": 15000}, {"name": "Nasi Dadar Mie", "price": 15000}, {"name": "Nasi Dadar Kornet", "price": 15000}, {"name": "Nasi Dadar Sosis", "price": 15000}, {"name": "Mie Goreng Ati Ampela", "price": 15000}, {"name": "Mie Goreng Ayam", "price": 15000}, {"name": "Mie Goreng Baso", "price": 15000}, {"name": "Mie Goreng Ceplok/Dadar", "price": 15000}, {"name": "Mie Goreng Kornet", "price": 15000}, {"name": "Mie Goreng Sosis", "price": 15000}, {"name": "Mie Goreng Special", "price": 17000}, {"name": "Kwetiau Ati Ampela", "price": 15000}, {"name": "Kwetiau Ayam", "price": 15000}, {"name": "Kwetiau Baso", "price": 15000}, {"name": "Kwetiau Ceplok/Dadar", "price": 15000}, {"name": "Kwetiau Kornet", "price": 15000}, {"name": "Kwetiau Sosis", "price": 15000}, {"name": "Kwetiau Special", "price": 17000}, {"name": "Aqua 600 ml", "price": 5000}, {"name": "Aqua 1500 ml", "price": 7000}, {"name": "Es Cappuccino", "price": 7000}, {"name": "Es Josu", "price": 7000}, {"name": "Es Kuku Bima", "price": 7000}, {"name": "Es Lemon Tea", "price": 8000}, {"name": "Es Milo", "price": 8000}, {"name": "Es Nutrisari", "price": 5000}, {"name": "Es Teh", "price": 5000}, {"name": "Es Teh Tarik", "price": 7000}]}, {"id": "v10", "name": "Kantin Dimas", "area": "Sukabirus", "category": "Nasi & Geprek", "phone": "6281220676104", "openTime": "09:00", "closeTime": "22:00", "notes": "Jl. Sukabirus Gg. Demang No. 118. Ongkir 1K / Porsi (Ongkir jauh 1000 / Porsi).", "menus": [{"name": "Nasi Putih", "price": 5000}, {"name": "Paket Ayam Bakar Tahu Tempe", "price": 16000}, {"name": "Paket Ayam Cobek Tahu Tempe", "price": 16000}, {"name": "Paket Ayam Goreng Tahu Tempe", "price": 16000}, {"name": "Paket Pecel Lele Tahu Tempe", "price": 15000}, {"name": "Paket Lele Cobek Tahu Tempe", "price": 15000}, {"name": "Paket Ayam Kipas Tahu Tempe", "price": 17000}, {"name": "Paket Dars Net Tahu Tempe", "price": 13000}, {"name": "Paket Darmi Tahu Tempe", "price": 17000}, {"name": "Paket Darsis Tahu Tempe", "price": 13000}, {"name": "Paket Daryam Tahu Tempe", "price": 13000}, {"name": "Paket Darhu Tahu Tempe", "price": 13000}, {"name": "Paket Darcap Tahu Tempe", "price": 12000}, {"name": "Nasi Goreng Spesial", "price": 15000}, {"name": "Nasi Goreng Biasa", "price": 13000}, {"name": "Mie Intel Rebus", "price": 10000}, {"name": "Mie Intel Goreng", "price": 11000}, {"name": "Es Teh Manis", "price": 4000}, {"name": "Teh Manis Panas", "price": 3000}, {"name": "Milo", "price": 6000}, {"name": "Josu (Extra Joss Susu)", "price": 6000}, {"name": "Extra Joss", "price": 4000}, {"name": "Kuku Bima", "price": 4000}, {"name": "Kuku Bima Susu", "price": 6000}, {"name": "Nurdin (Nutrisari Dingin)", "price": 4000}, {"name": "Es Cappuccino", "price": 6000}, {"name": "Es Susu Putih/Coklat", "price": 6000}, {"name": "Kopi Hitam", "price": 4000}, {"name": "Air Mineral", "price": 4000}, {"name": "Teh Tarik", "price": 6000}]}, {"id": "v11", "name": "Warung Kameumeut", "area": "Sukabirus", "category": "Ayam & Bebek", "phone": "6289625341812", "openTime": "09:00", "closeTime": "14:00", "notes": "Free order area Sukbir, luar ongkir 2K. Makan di tempat free refill nasi.", "menus": [{"name": "Nasi Ayam Ketumbar", "price": 17000}, {"name": "Nasi Ayam Geprek", "price": 17000}, {"name": "Paket Komplit Ketumbar", "price": 20000}, {"name": "Paket Komplit Geprek", "price": 20000}, {"name": "Ayam Ketumbar/Geprek", "price": 12000}, {"name": "Indomie + Ayam", "price": 17000}, {"name": "Tahu/Tempe", "price": 1500}, {"name": "Usus Ketumbar", "price": 2000}, {"name": "Nasi Putih", "price": 5000}, {"name": "Kangkung", "price": 7000}, {"name": "Pepes Tahu", "price": 4000}, {"name": "Ayam Serundeng", "price": 12000}, {"name": "Ayam Ungkeb", "price": 12000}, {"name": "Ayam Bakar", "price": 13000}, {"name": "Pepes Ayam", "price": 13000}, {"name": "Ati Ampela", "price": 5000}, {"name": "Kepala Ayam", "price": 3000}, {"name": "Usus/Kulit", "price": 2000}]}, {"id": "v12", "name": "Ayam Kremes Mas Jono", "area": "Sukabirus", "category": "Ayam & Bebek", "phone": "6282218388989", "openTime": "08:00", "closeTime": "22:00", "notes": "Jl. Sukabirus C45 Telkom University Bandung.", "menus": [{"name": "Ayam Kremes", "price": 13000}, {"name": "Nasi Ayam Kremes", "price": 17000}, {"name": "Paket Ayam Kremes", "price": 20000}, {"name": "Paket Komplit Ayam Kremes", "price": 21000}, {"name": "Ayam Gledek", "price": 13000}, {"name": "Nasi Ayam Gledek", "price": 17000}, {"name": "Paket Ayam Gledek", "price": 20000}, {"name": "Paket Komplit Ayam Gledek", "price": 21000}, {"name": "Ayam Bakar Madu", "price": 14000}, {"name": "Nasi Ayam Madu", "price": 18000}, {"name": "Paket Ayam Madu", "price": 21000}, {"name": "Paket Komplit Ayam Madu", "price": 22000}, {"name": "Lele Kremes", "price": 11000}, {"name": "Nasi Lele Kremes", "price": 16000}, {"name": "Paket Lele Kremes", "price": 19000}, {"name": "Paket Komplit Lele Kremes", "price": 20000}, {"name": "Nasi Goreng Mlarat", "price": 13000}, {"name": "Nasi Goreng Biasa", "price": 16000}, {"name": "Nasi Goreng Spesial", "price": 19000}, {"name": "Mie Goreng/Kuah", "price": 16000}, {"name": "Bihun Goreng/Kuah", "price": 16000}, {"name": "Kwetiau Goreng/Kuah", "price": 16000}, {"name": "Capcay", "price": 16000}, {"name": "Nasi Putih", "price": 5000}, {"name": "Tahu", "price": 2000}, {"name": "Tempe", "price": 1000}, {"name": "Kremesan", "price": 2000}, {"name": "Telur Dadar", "price": 5000}, {"name": "Sambal", "price": 2000}, {"name": "Teh Panas/Dingin", "price": 3000}, {"name": "Jeruk Panas/Dingin", "price": 6000}, {"name": "Kopi Hitam", "price": 4000}, {"name": "Cappuccino", "price": 5000}, {"name": "Nutrisari", "price": 4000}, {"name": "Milo", "price": 5000}, {"name": "Air Mineral", "price": 4000}]}, {"id": "v13", "name": "Kedai Dua Putra", "area": "Sukapura", "category": "Nasi & Geprek", "phone": "6285117612418", "openTime": "08:00", "closeTime": "22:00", "notes": "Gratis ongkir, admin QR 500. Pancong 2 topping 8k.", "menus": [{"name": "Nasi Ayam Geprek Sambal Merah", "price": 16000}, {"name": "Nasi Ayam Geprek Sambal Ijo", "price": 16000}, {"name": "Nasi Ayam Penyet", "price": 16000}, {"name": "Nasi Ayam Bakar", "price": 16000}, {"name": "Nasi Pecel Ayam", "price": 16000}, {"name": "Nasi Ayam Kremes", "price": 16000}, {"name": "Nasi Ayam Cincang + Jamur Goreng", "price": 17000}, {"name": "Nasi Ayam Goreng", "price": 13000}, {"name": "Nasi Telor + Jamur Goreng", "price": 13000}, {"name": "Nasi Telor + Kornet", "price": 13000}, {"name": "Nasi Telor + Nugget", "price": 11000}, {"name": "Nasi Telor + Sosis", "price": 11000}, {"name": "Nasi Chicken Geprek Sambal Merah", "price": 16000}, {"name": "Nasi Chicken Geprek Sambal Ijo", "price": 16000}, {"name": "Nasi Chicken Sambal Penyet", "price": 16000}, {"name": "Onion Ring Saus Keju", "price": 15000}, {"name": "Onion Ring Saus BBQ", "price": 15000}, {"name": "Onion Ring Saus Pedas", "price": 15000}, {"name": "Nasi Goreng Spesial", "price": 15000}, {"name": "Nasi Goreng Maut", "price": 15000}, {"name": "Nasi Goreng Risma", "price": 15000}, {"name": "Nasi Goreng Ayam Goreng", "price": 15000}, {"name": "Nasi Goreng Kampung Ayam Geprek", "price": 19000}, {"name": "Nasi Ayam Kocak", "price": 17000}, {"name": "Nasi Ayam Krispi Saus BBQ", "price": 17000}, {"name": "Nasi Ayam Krispi Saus Keju", "price": 18000}, {"name": "KPC. Milo", "price": 8000}, {"name": "KPC. Keju", "price": 7000}, {"name": "KPC. Tiramisu", "price": 7000}, {"name": "KPC. Green Tea", "price": 7000}, {"name": "KPC. Coklat", "price": 7000}, {"name": "KPC. Oreo", "price": 7000}, {"name": "KPC. Kacang", "price": 7000}, {"name": "KPC. Taro", "price": 7000}, {"name": "KPC. 2 Topping", "price": 8000}, {"name": "Es Teh Manis", "price": 4000}, {"name": "Es Nutrisari", "price": 4000}, {"name": "Es Kopi Luwak", "price": 6000}, {"name": "Es Good Day Cappuccino", "price": 7000}, {"name": "Es Milo Susu", "price": 8000}, {"name": "Es Creamy Latte", "price": 6000}, {"name": "Es Teh Tarik", "price": 7000}, {"name": "Es ABC Klepon", "price": 7000}, {"name": "Es Good Day Freeze", "price": 7000}, {"name": "Mie Tek-Tek", "price": 12000}, {"name": "Mie Nyemek", "price": 12000}, {"name": "Omelet", "price": 11000}, {"name": "Mie Goreng Telor", "price": 11000}, {"name": "Mie Goreng Kornet", "price": 12000}, {"name": "Mie Rebus Telor", "price": 11000}]}, {"id": "v14", "name": "Kantin Lestari", "area": "Sukapura", "category": "Nasi & Geprek", "phone": "6283851333828", "openTime": "08:30", "closeTime": "22:00", "notes": "Masakan dadakan, menerima pesanan nasi box & catering.", "menus": [{"name": "Nasi Ayam Bakar Karamel", "price": 17000}, {"name": "Nasi Ayam Geprek", "price": 17000}, {"name": "Nasi Ayam Penyet", "price": 17000}, {"name": "Nasi Ayam Goreng", "price": 17000}, {"name": "Nasi Ayam Tepung", "price": 17000}, {"name": "Nasi Ayam Kecap", "price": 17000}, {"name": "Nasi Ayam Rica-Rica", "price": 17000}, {"name": "Nasi Ayam Tongseng", "price": 17000}, {"name": "Nasi Ayam Katsu", "price": 17000}, {"name": "Nasi Ayam Sambal Ijo", "price": 17000}, {"name": "Nasi Ayam Balado", "price": 17000}, {"name": "Nasi Ayam Suwir", "price": 17000}, {"name": "Nasi Ayam Teriyaki", "price": 17000}, {"name": "Nasi Ayam Serundeng", "price": 17000}, {"name": "Nasi Sosis Bakar Karamel", "price": 13000}, {"name": "Nasi Telor Dadar / Ceplok", "price": 11000}, {"name": "Nasi Telor Dadar Ayam", "price": 13000}, {"name": "Nasi Telor Dadar Bakso", "price": 13000}, {"name": "Nasi Telor Dadar Sosis", "price": 13000}, {"name": "Nasi Telor Dadar Kulit", "price": 13000}, {"name": "Nasi Telor Dadar Ati", "price": 13000}, {"name": "Nasi Telor Dadar Kornet", "price": 13000}, {"name": "Nasi Telor Dadar Keju", "price": 13000}, {"name": "Nasi Telor Dadar Tahu/Tempe", "price": 13000}, {"name": "Nasi Telor Dadar Spesial", "price": 15000}, {"name": "Nasi Telor Dadar Spesial Komplit", "price": 16000}, {"name": "Nasi Fuyunghai Karamel", "price": 15000}, {"name": "Nasi Fuyunghai Spesial", "price": 16000}, {"name": "Nasi Fuyunghai Spesial Komplit", "price": 17000}, {"name": "Nasi Omelet / Dadar", "price": 15000}, {"name": "Nasi Omelet Double Telor", "price": 18000}, {"name": "Nasi Omelet Spesial", "price": 17000}, {"name": "Nasi Omelet Spesial Komplit", "price": 18000}, {"name": "Sayur Sop Biasa", "price": 7000}, {"name": "Sayur Sop Special", "price": 10000}, {"name": "Capcay Biasa", "price": 8000}, {"name": "Capcay Spesial", "price": 11000}, {"name": "Cah Kangkung", "price": 6000}, {"name": "Tahu/Tempe", "price": 1500}, {"name": "Dadar Omlet", "price": 11000}, {"name": "Fuyunghai", "price": 10000}, {"name": "Nasi Goreng Putih", "price": 13000}, {"name": "Nasi Goreng Vegetable", "price": 14000}, {"name": "Nasi Goreng Balado", "price": 14000}, {"name": "Nasi Goreng Maut / Mie", "price": 16000}, {"name": "Nasi Goreng Suwir Ayam", "price": 15000}, {"name": "Nasi Goreng Bakso / Sosis / Ati", "price": 15000}, {"name": "Nasi Goreng Keju / Kornet", "price": 15000}, {"name": "Nasi Goreng Spesial", "price": 17000}, {"name": "Nasi Goreng Spesial Komplit", "price": 18000}, {"name": "Nasgor Maut / Mie Spesial", "price": 18000}, {"name": "Nasgor Maut / Mie Spesial Komplit", "price": 19000}, {"name": "Nasgor Ayam Bakar Karamel", "price": 24000}, {"name": "Nasgor Ayam Geprek / Goreng", "price": 24000}, {"name": "Nasgor Ayam Penyet / Tepung", "price": 24000}, {"name": "Nasgor Ayam Tongseng", "price": 25000}, {"name": "Nasgor Ayam Rica-Rica", "price": 25000}, {"name": "Nasgor Ayam Sambal Ijo", "price": 25000}, {"name": "Nasgor Ayam Balado", "price": 25000}, {"name": "Nasgor Ayam Fuyunghai", "price": 21000}, {"name": "Nasgor Ayam Katsu", "price": 24000}, {"name": "Nasgor Ayam Serundeng", "price": 25000}, {"name": "Nasgor
