@@ -251,13 +251,6 @@
       height: 100%;
     }
 
-    .card > div:first-child {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
-
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -310,18 +303,15 @@
       overflow-wrap: anywhere;
     }
 
-    .menu-list-card {
+    .menu-preview {
       border-top: 1px dashed var(--border);
       border-bottom: 1px dashed var(--border);
-      padding: 10px 4px 10px 0;
-      margin-top: auto;
+      padding: 9px 0;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       font-size: 13px;
-      height: 260px;
-      max-height: 260px;
-      overflow-y: auto;
     }
 
     .menu-row {
@@ -330,13 +320,6 @@
       justify-content: space-between;
       gap: 10px;
       min-width: 0;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #f6efe9;
-    }
-
-    .menu-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
     }
 
     .menu-name {
@@ -351,20 +334,49 @@
       white-space: nowrap;
     }
 
-    .menu-total-line {
+    .menu-footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       font-size: 12px;
       color: var(--muted);
       margin-top: 8px;
     }
 
+    .see-all-link {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .see-all-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
     .card-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
-      flex-wrap: wrap;
+    }
+
+    @media (max-width: 420px) {
+      .card-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     .card-actions .btn {
-      flex: 1 1 100%;
+      width: 100%;
+      padding: 9px 10px;
+      font-size: 12.5px;
     }
 
     .modal-backdrop {
@@ -402,6 +414,25 @@
       margin-bottom: 12px;
     }
 
+    .modal-menu-list {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .modal-menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #f4ece5;
+      font-size: 13.5px;
+    }
+
+    .modal-menu-item:last-child {
+      border-bottom: none;
+    }
+
     .admin-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -433,7 +464,7 @@
       <div class="hero-main">
         <div class="badge">MealTelU • Sekitar Telkom University</div>
         <h1>MealTelU</h1>
-        <p class="subtitle">Cari warung, cek jam buka, lihat seluruh daftar menu &amp; harga langsung, lalu chat WhatsApp pemesanan.</p>
+        <p class="subtitle">Cari warung, cek jam buka, intip menu favorit, lalu chat WhatsApp pemesanan.</p>
         <div class="stats">
           <span class="stat-pill" id="statVendors">0 Warung</span>
           <span class="stat-pill" id="statMenus">0 Menu</span>
@@ -472,6 +503,24 @@
     </div>
 
     <main class="grid" id="vendorGrid"></main>
+  </div>
+
+  <!-- Modal Daftar Menu Lengkap -->
+  <div class="modal-backdrop" id="menuModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h2 id="menuModalTitle" style="margin:0;font-size:20px;">Daftar Menu</h2>
+          <div id="menuModalMeta" class="vendor-meta"></div>
+        </div>
+        <button class="btn" id="closeMenuModal" type="button">✕</button>
+      </div>
+      <p id="menuModalNotes" class="notes" style="margin-top:0;"></p>
+      <div id="menuModalList" class="modal-menu-list"></div>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
+        <a id="menuModalWaBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Konfirmasi & Pesan WA</a>
+      </div>
+    </div>
   </div>
 
   <!-- Modal Admin -->
@@ -2130,6 +2179,13 @@
       resultCount: document.getElementById("resultCount"),
       resetBtn: document.getElementById("resetBtn"),
       vendorGrid: document.getElementById("vendorGrid"),
+      menuModal: document.getElementById("menuModal"),
+      closeMenuModal: document.getElementById("closeMenuModal"),
+      menuModalTitle: document.getElementById("menuModalTitle"),
+      menuModalMeta: document.getElementById("menuModalMeta"),
+      menuModalNotes: document.getElementById("menuModalNotes"),
+      menuModalList: document.getElementById("menuModalList"),
+      menuModalWaBtn: document.getElementById("menuModalWaBtn"),
       btnOpenAdmin: document.getElementById("btnOpenAdmin"),
       adminModal: document.getElementById("adminModal"),
       closeAdminModal: document.getElementById("closeAdminModal"),
@@ -2174,6 +2230,40 @@
       const cleanPhone = String(phone || "").replace(/\D/g, "");
       const text = encodeURIComponent(`${WA_DEFAULT_MSG} (${vendorName})`);
       return cleanPhone ? `https://wa.me/${cleanPhone}?text=${text}` : "";
+    }
+
+    function openMenuModal(vendor) {
+      const menus = Array.isArray(vendor.menus) ? vendor.menus : [];
+      const waUrl = makeWaUrl(vendor.phone, vendor.name);
+
+      el.menuModalTitle.textContent = vendor.name || "Daftar Menu";
+      el.menuModalMeta.textContent = [
+        vendor.area,
+        vendor.category,
+        `${vendor.openTime || "-"}–${vendor.closeTime || "-"}`,
+        `${menus.length} menu`
+      ].filter(Boolean).join(" • ");
+
+      el.menuModalNotes.textContent = vendor.notes || "";
+      el.menuModalNotes.style.display = vendor.notes ? "block" : "none";
+
+      el.menuModalList.innerHTML = menus.length
+        ? menus.map(m => `
+            <div class="modal-menu-item">
+              <span class="menu-name">${escapeHtml(m.name)}</span>
+              <span class="price">${formatRp(m.price)}</span>
+            </div>
+          `).join("")
+        : `<p class="notes" style="margin:10px 0;">Belum ada daftar menu.</p>`;
+
+      if (waUrl) {
+        el.menuModalWaBtn.href = waUrl;
+        el.menuModalWaBtn.style.display = "inline-flex";
+      } else {
+        el.menuModalWaBtn.style.display = "none";
+      }
+
+      el.menuModal.classList.add("open");
     }
 
     function populateFilterOptions() {
@@ -2244,6 +2334,7 @@
       filtered.forEach(v => {
         const open = isVendorOpenNow(v);
         const menus = Array.isArray(v.menus) ? v.menus : [];
+        const previewMenus = menus.slice(0, 3);
         const waUrl = makeWaUrl(v.phone, v.name);
 
         const card = document.createElement("article");
@@ -2258,26 +2349,37 @@
               <span class="status-pill ${open ? "status-open" : "status-closed"}">${open ? "Buka" : "Tutup"}</span>
             </div>
             ${v.notes ? `<p class="notes">${escapeHtml(v.notes)}</p>` : ""}
-            <div class="menu-list-card">
-              ${menus.length
-                ? menus.map(m => `
+            <div class="menu-preview">
+              ${previewMenus.length
+                ? previewMenus.map(m => `
                     <div class="menu-row">
                       <span class="menu-name">${escapeHtml(m.name)}</span>
                       <span class="price">${formatRp(m.price)}</span>
                     </div>
                   `).join("")
-                : `<span class="notes">Belum ada daftar menu.</span>`
+                : `<span class="notes" style="margin:0;">Belum ada daftar menu.</span>`
               }
             </div>
-            <div class="menu-total-line">Total ${menus.length} menu</div>
+            <div class="menu-footer-row">
+              <span>Total ${menus.length} menu</span>
+              ${menus.length > 0
+                ? `<button class="see-all-link" type="button" data-open-menu>Lihat semua →</button>`
+                : `<span></span>`
+              }
+            </div>
           </div>
           <div class="card-actions">
+            <button class="btn" type="button" data-open-menu>Lihat Menu (${menus.length})</button>
             ${waUrl
               ? `<a class="btn btn-primary" href="${waUrl}" target="_blank" rel="noopener noreferrer">Konfirmasi & Pesan WA</a>`
               : `<button class="btn" type="button" disabled>No. WA Kosong</button>`
             }
           </div>
         `;
+
+        card.querySelectorAll("[data-open-menu]").forEach(btn => {
+          btn.addEventListener("click", () => openMenuModal(v));
+        });
 
         el.vendorGrid.appendChild(card);
       });
@@ -2315,6 +2417,11 @@
       el.categorySelect.value = "";
       el.openNowCheck.checked = false;
       render();
+    });
+
+    el.closeMenuModal.addEventListener("click", () => el.menuModal.classList.remove("open"));
+    el.menuModal.addEventListener("click", e => {
+      if (e.target === el.menuModal) el.menuModal.classList.remove("open");
     });
 
     el.btnOpenAdmin.addEventListener("click", () => {
